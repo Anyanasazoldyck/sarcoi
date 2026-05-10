@@ -1,0 +1,12 @@
+*.csv
+*.pdf
+*.Rproj
+*.png
+*.xlsx
+*.gz
+*.json
+.Rproj.user/16AC3733/sources/session-ab7c7c82/BA3046CB-contents
+/.Rproj.user
+*.rds
+*.tiff
+*.Rmd
