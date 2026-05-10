@@ -1,0 +1,49 @@
+---
+title: "methodology"
+author: "Anya Alsamaraie"
+date: "2026-05-07"
+output: html_document
+---
+# Methods
+## Single-Cell RNA Sequencing Data Processing
+## Data Import and Object Construction
+Raw count matrices produced by Cell Ranger were imported into R (v4.2) using the ReadMtx()
+function from the Seurat package (v5.4). For each of the for samples (two Aspergillus
+nidulans-treated and two PBS controls).All four objects were subsequently merged into a single
+aggregate Seurat object using merge().
+1.2 Quality Control and Cell Filtering
+Filtering was conducted by retaining cells with UMI values greater than 500 and less than
+20,000, expressed genes greater than 200 and less than 5000, and mitochondrial content less
+than 10%.
+A_nidulans_1
+Cells removed: 831
+Cells remaining: 7682
+%Cells removed: 9.76
+A_nidulans_2
+Cells removed: 936
+Cells remaining: 9344
+%Cells removed: 9
+PBS_1
+Cells removed: 1064
+Cells remaining: 9316
+%Cells removed: 10.25
+PBS_2
+Cells removed: 781
+Cells remaining: 8009
+%Cells removed: 8.88
+
+To detect doublets in each sample, we used DoubletFinder(Version 2.0.6). After
+removing suspected doublets, a total of 50132 cells remained with 21194 detected genes.
+```{r}
+read.csv("QC/doublet_summery.csv")
+```
+After the pre-processing, 32,609 cells remained (16197 in A_nidulans and 16412 in PBS)
+```{r}
+
+#how many cells####
+for (id in names(filtered_seurat_list)){
+  message(id)
+  print(ncol(filtered_seurat_list[[id]]))
+}
+```
+Filtered Seurat objects corresponding to each sample were individually normalised and variance-stabilised using SCTransform (Seurat). 
